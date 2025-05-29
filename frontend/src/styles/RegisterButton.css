@@ -1,0 +1,30 @@
+button {
+    padding: 10px 20px;
+    font-size: 25px;
+    color: red;
+    background: yellow;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.register-btn {
+    position: absolute;
+    top: 58%;
+    left: 47%;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background: #008bff;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background: #0056b3;
+}

@@ -1,0 +1,51 @@
+.catalog-container {
+    text-align: center;
+    padding: 15px;
+    color: blue;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 колонок */
+    gap: 20px; /* Отступы между карточками */
+    justify-content: start;
+    padding: 35px;
+    margin-top: 100px;
+}
+
+
+.product-card {
+    background-color: red; /* Жёлтый фон */
+    color: yellow;               /* Красный текст */
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+
+.product-card:hover {
+    transform: scale(1.05);
+}
+
+.product-image {
+    width: 200%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.price {
+    font-weight: bold;
+    color: #ff4081;
+}
+
+.catalog-container {
+    background-image: url('../images/catalog-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding: 40px;
+}

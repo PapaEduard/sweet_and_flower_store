@@ -1,0 +1,26 @@
+/* src/styles/Navbar.css */
+.navbar {
+  display: flex;
+  justify-content: center; /* Выравнивание по центру */
+  align-items: center;
+  gap: 50px;              /* Расстояние между кнопками (уменьшай значение для ещё более плотного расположения) */
+  padding: 10px 20px;
+  background-color: #f8f9fa; /* Светлый фон для меню */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+  text-decoration: none;
+  font-weight: 350;
+  color: #fff;
+  background-color: #007bff; /* Основной синий фон кнопок */
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar a:hover {
+  background-color: #0056b3; /* Тёмно-синий при наведении */
+  transform: scale(1.05);   /* Небольшой эффект увеличения */
+}
+
