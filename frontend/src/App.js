@@ -1,6 +1,6 @@
 // src/App.js
 import './App.css';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Home from './components/Home';
 import Catalog from './components/Catalog';
@@ -11,13 +11,15 @@ import './styles/Navbar.css';
 
 function App() {
     const [cartItems, setCartItems] = useState([]);
+    const nextCartItemId = useRef(0);
 
     const addToCart = (product) => {
-        setCartItems([...cartItems, product]);
+        const cartItem = { ...product, cartItemId: nextCartItemId.current++ };
+        setCartItems(items => [...items, cartItem]);
     };
 
-    const removeFromCart = (id) => {
-        setCartItems(cartItems.filter(item => item.id !== id));
+    const removeFromCart = (cartItemId) => {
+        setCartItems(items => items.filter(item => item.cartItemId !== cartItemId));
     };
 
     return (
