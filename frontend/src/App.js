@@ -1,6 +1,6 @@
 // src/App.js
 import './App.css';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Home from './components/Home';
 import Catalog from './components/Catalog';
@@ -10,14 +10,24 @@ import './styles/Navbar.css';
 
 
 function App() {
-    const [cartItems, setCartItems] = useState([]);
+    const [cartItems, setCartItems] = useState(() => {
+        try {
+            const saved = JSON.parse(localStorage.getItem('sweet-store-cart') || '[]');
+            return Array.isArray(saved) ? saved.filter(item => item && Number.isSafeInteger(item.cartItemId)) : [];
+        } catch { return []; }
+    });
+    const nextCartItemId = useRef(cartItems.reduce((max, item) => Math.max(max, item.cartItemId + 1), 0));
+    useEffect(() => {
+        try { localStorage.setItem('sweet-store-cart', JSON.stringify(cartItems)); } catch {}
+    }, [cartItems]);
 
     const addToCart = (product) => {
-        setCartItems([...cartItems, product]);
+        const cartItem = { ...product, cartItemId: nextCartItemId.current++ };
+        setCartItems(items => [...items, cartItem]);
     };
 
-    const removeFromCart = (id) => {
-        setCartItems(cartItems.filter(item => item.id !== id));
+    const removeFromCart = (cartItemId) => {
+        setCartItems(items => items.filter(item => item.cartItemId !== cartItemId));
     };
 
     return (
