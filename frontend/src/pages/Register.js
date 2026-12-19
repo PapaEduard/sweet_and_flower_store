@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { registerUser } from '../api';
 import '../styles/Register.css';
 
 const Register = () => {
@@ -8,6 +9,8 @@ const Register = () => {
         password: '',
     });
 
+    const [message, setMessage] = useState('');
+    const [pending, setPending] = useState(false);
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -15,10 +18,18 @@ const Register = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Registration:", formData);
-        // Здесь можно добавить отправку данных на сервер
+        setPending(true);
+        setMessage('');
+        try {
+            await registerUser(formData);
+            setMessage('Registration successful.');
+            e.target.reset();
+            setFormData({ username: '', email: '', password: '' });
+        } catch (error) {
+            setMessage(error.response?.data?.error || 'Registration failed. Please try again.');
+        } finally { setPending(false); }
     };
 
     return (
@@ -28,7 +39,8 @@ const Register = () => {
                 <input type="text" name="username" placeholder="Name" onChange={handleChange} required />
                 <input type="email" name="email" placeholder="Email" onChange={handleChange} required />
                 <input type="password" name="password" placeholder="Password" onChange={handleChange} required />
-                <button type="submit">Register</button>
+                <button type="submit" disabled={pending}>Register</button>
+                <p role="status">{message}</p>
             </form>
         </div>
     );
