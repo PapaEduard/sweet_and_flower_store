@@ -1,8 +1,16 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('removes only the selected copy of a product', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: 'Catalog' }));
+  const roses = screen.getByRole('heading', { name: 'Roses' }).parentElement;
+  const add = within(roses).getByRole('button', { name: /add to cart/i });
+  fireEvent.click(add);
+  fireEvent.click(add);
+  fireEvent.click(add);
+  fireEvent.click(screen.getByRole('link', { name: 'Cart (3)' }));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Remove' })[1]);
+  expect(screen.getAllByRole('button', { name: 'Remove' })).toHaveLength(2);
+  expect(screen.getByRole('link', { name: 'Cart (2)' })).toBeInTheDocument();
 });
