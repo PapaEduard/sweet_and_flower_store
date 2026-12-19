@@ -11,9 +11,9 @@ const Cart = ({ cartItems, removeFromCart }) => {
             ) : (
                 <ul>
                     {cartItems.map(item => (
-                        <li key={item.id}>
+                        <li key={item.cartItemId}>
                             {item.name} - {item.price} $
-                            <button onClick={() => removeFromCart(item.id)}>Remove</button>
+                            <button onClick={() => removeFromCart(item.cartItemId)}>Remove</button>
                         </li>
                     ))}
                 </ul>
