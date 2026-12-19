@@ -1,6 +1,7 @@
 import React from 'react';
 import '../styles/Home.css';
 import { useNavigate } from 'react-router-dom';
+import background from '../images/background.jpg';
 import flowers1 from '../images/flowers_1.jpg';
 import sweets1 from '../images/sweets_1.jpg';
 import decor1 from '../images/decor_1.jpg';
@@ -15,7 +16,7 @@ const Home = () => {
     return (
         <div className="home-container">
             <header className="hero-section">
-                <img src="/images/background.jpg" alt="Sweet & Flower Store" className="logo" />
+                <img src={background} alt="Sweet & Flower Store" className="logo" />
                 <h1>Sweet & Flower Store</h1>
                 <p>The most beautiful bouquets and delicious sweets – give joy!</p>
                 <button className="catalog-btn" onClick={() => navigate('/catalog')}>View catalog</button>
